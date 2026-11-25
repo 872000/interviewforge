@@ -83,3 +83,17 @@ def test_nonpositive_time_limit_rejected():
 
 def test_pick_questions_caps_at_pool_size(bank):
     assert len(pick_questions(bank, 10_000, seed=1)) == len(bank)
+
+
+def test_blank_key_point_rejected():
+    base = {
+        "id": "test-002",
+        "topic": "testing",
+        "difficulty": "easy",
+        "question": "What is a test?",
+        "key_points": ["a check that code behaves as expected"],
+        "model_answer": "A test checks behaviour.",
+    }
+    for bad_points in ([""], ["a valid point", "   "]):
+        with pytest.raises(ValueError):
+            Question.from_dict({**base, "key_points": bad_points})

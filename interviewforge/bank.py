@@ -32,6 +32,10 @@ class Question:
             raise ValueError(f"Question {data['id']} has invalid difficulty: {data['difficulty']}")
         if not data["key_points"]:
             raise ValueError(f"Question {data['id']} has no key points")
+        if any(not str(point).strip() for point in data["key_points"]):
+            # A blank key point can never be "covered" by the scorer, so it
+            # would permanently cap the achievable coverage below 100%.
+            raise ValueError(f"Question {data['id']} has a blank key point")
         time_limit_s = int(data.get("time_limit_s", 120))
         if time_limit_s <= 0:
             raise ValueError(f"Question {data['id']} has invalid time_limit_s: {time_limit_s}")
