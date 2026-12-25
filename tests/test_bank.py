@@ -97,3 +97,18 @@ def test_blank_key_point_rejected():
     for bad_points in ([""], ["a valid point", "   "]):
         with pytest.raises(ValueError):
             Question.from_dict({**base, "key_points": bad_points})
+
+
+def test_blank_question_or_model_answer_rejected():
+    base = {
+        "id": "test-003",
+        "topic": "testing",
+        "difficulty": "easy",
+        "question": "What is a test?",
+        "key_points": ["a check that code behaves as expected"],
+        "model_answer": "A test checks behaviour.",
+    }
+    for field in ("question", "model_answer"):
+        for blank in ("", "   "):
+            with pytest.raises(ValueError):
+                Question.from_dict({**base, field: blank})

@@ -30,6 +30,11 @@ class Question:
             raise ValueError(f"Question {data.get('id', '?')} missing fields: {missing}")
         if data["difficulty"] not in VALID_DIFFICULTIES:
             raise ValueError(f"Question {data['id']} has invalid difficulty: {data['difficulty']}")
+        for field in ("question", "model_answer"):
+            if not str(data[field]).strip():
+                # A blank prompt gives the candidate nothing to answer, and
+                # a blank model answer leaves nothing to compare against.
+                raise ValueError(f"Question {data['id']} has a blank {field}")
         if not data["key_points"]:
             raise ValueError(f"Question {data['id']} has no key points")
         if any(not str(point).strip() for point in data["key_points"]):
